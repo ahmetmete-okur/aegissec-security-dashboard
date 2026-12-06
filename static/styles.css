@@ -1,0 +1,68 @@
+body {
+    background-color: #0b1120;
+    color: #e2e8f0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.navbar {
+    background-color: #0f172a !important;
+    border-bottom: 1px solid #1e293b;
+}
+
+.navbar-brand {
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    color: #38bdf8 !important;
+}
+
+.sec-card {
+    background-color: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 10px;
+    padding: 24px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+
+.form-control, .form-select {
+    background-color: #0f172a;
+    border: 1px solid #334155;
+    color: #f8fafc;
+}
+
+.form-control:focus {
+    background-color: #0f172a;
+    color: #ffffff;
+    border-color: #38bdf8;
+    box-shadow: 0 0 0 0.2rem rgba(56, 189, 248, 0.25);
+}
+
+.hash-box {
+    font-family: 'Courier New', Courier, monospace;
+    background-color: #0f172a;
+    padding: 10px 14px;
+    border-radius: 6px;
+    border: 1px solid #334155;
+    word-break: break-all;
+    font-size: 0.9rem;
+    color: #38bdf8;
+}
+
+.table-dark-custom {
+    --bs-table-bg: #1e293b;
+    --bs-table-color: #e2e8f0;
+    --bs-table-border-color: #334155;
+}
+
+footer {
+    margin-top: auto;
+    background-color: #0f172a;
+    border-top: 1px solid #1e293b;
+    color: #94a3b8;
+    text-align: center;
+    padding: 14px 0;
+    font-size: 0.85rem;
+}

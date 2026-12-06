@@ -1,0 +1,46 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Hash &amp; Integrity
+{% endblock %}
+
+{% block main %}
+    <div class="sec-card">
+        <h3>Cryptographic Hash Generator &amp; Integrity Checker</h3>
+        <p class="text-secondary">Compute MD5, SHA-1, SHA-256, and SHA-512 checksums for text or files, and optionally verify against a known hash.</p>
+        <form action="/hash" enctype="multipart/form-data" method="post">
+            <div class="mb-3">
+                <label class="form-label">Text Input</label>
+                <textarea class="form-control" name="text_input" placeholder="Enter text to hash..." rows="3"></textarea>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Or Upload a File</label>
+                <input class="form-control" name="file" type="file">
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Expected Checksum (Optional — for Tamper Verification)</label>
+                <input autocomplete="off" class="form-control" name="expected_hash" placeholder="Paste expected MD5 / SHA-1 / SHA-256 / SHA-512 hash..." type="text">
+            </div>
+            <button class="btn btn-info fw-bold" type="submit">Generate &amp; Verify</button>
+        </form>
+    </div>
+
+    {% if hashes %}
+        <div class="sec-card">
+            <h4>Checksum Results ({{ source_label }})</h4>
+
+            {% if verification %}
+                <div class="alert {% if verification.matched %}alert-success{% else %}alert-danger{% endif %} mt-3">
+                    {{ verification.message }}
+                </div>
+            {% endif %}
+
+            {% for algo, digest in hashes.items() %}
+                <div class="mb-3">
+                    <label class="form-label fw-bold">{{ algo }}</label>
+                    <div class="hash-box">{{ digest }}</div>
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+{% endblock %}

@@ -1,0 +1,59 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Log Scanner
+{% endblock %}
+
+{% block main %}
+    <div class="sec-card">
+        <h3>Server &amp; Auth Log Anomaly Scanner</h3>
+        <p class="text-secondary">Paste authentication/web server logs or upload a <code>.log</code> / <code>.txt</code> file to detect brute-force attempts and suspicious IPs.</p>
+        <form action="/logs" enctype="multipart/form-data" method="post">
+            <div class="mb-3">
+                <label class="form-label">Paste Log Entries</label>
+                <textarea class="form-control" name="log_text" placeholder="Example: Dec 6 14:22:01 server sshd[1024]: Failed password for invalid user admin from 192.168.1.50 port 54321 ssh2" rows="5"></textarea>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Or Upload Log File</label>
+                <input class="form-control" name="log_file" type="file">
+            </div>
+            <button class="btn btn-info fw-bold" type="submit">Scan Logs</button>
+        </form>
+    </div>
+
+    {% if report %}
+        <div class="sec-card">
+            <h4>Scan Report</h4>
+            <p>
+                <strong>Lines Scanned:</strong> {{ report.total_lines }} |
+                <strong>Flagged Events:</strong> {{ report.flagged_count }} |
+                <strong>Overall Risk:</strong>
+                <span class="badge {% if report.risk == 'High' %}bg-danger{% elif report.risk == 'Medium' %}bg-warning text-dark{% else %}bg-success{% endif %}">
+                    {{ report.risk }}
+                </span>
+            </p>
+
+            {% if report.brute_force_ips %}
+                <div class="alert alert-danger">
+                    <strong>Brute-Force Alert!</strong> The following IP addresses triggered 3 or more failed attempts:
+                    <ul class="mb-0 mt-1">
+                        {% for item in report.brute_force_ips %}
+                            <li><code>{{ item.ip }}</code> &mdash; {{ item.count }} suspicious events</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            {% endif %}
+
+            {% if report.flagged_lines %}
+                <h6 class="mt-3">Flagged Log Lines (Top 20):</h6>
+                <div class="hash-box text-light">
+                    {% for entry in report.flagged_lines %}
+                        <div><span class="text-warning">[Line {{ entry.line_num }}]</span> {{ entry.content }}</div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <p class="text-success mb-0">No suspicious activity detected in the scanned logs.</p>
+            {% endif %}
+        </div>
+    {% endif %}
+{% endblock %}
